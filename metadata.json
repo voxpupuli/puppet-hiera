@@ -15,10 +15,6 @@
     {
       "name": "puppetlabs/inifile",
       "version_requirement": ">= 1.4.1 < 7.0.0"
-    },
-    {
-      "name": "puppetlabs/puppetserver_gem",
-      "version_requirement": ">= 1.0.0 < 2.0.0"
     }
   ],
   "operatingsystem_support": [

@@ -471,6 +471,22 @@ describe 'hiera' do
           end
         end
       end
+
+      context 'puppet enterprise' do
+        let :facts do
+          os_facts.merge(pe_server_version: '2023.8.0')
+        end
+
+        describe 'eyaml => true' do
+          let(:params) do
+            {
+              eyaml: true,
+            }
+          end
+
+          it { is_expected.to contain_package('puppetserver hiera-eyaml').with_provider('puppetserver_gem') }
+        end
+      end
     end
   end
 end

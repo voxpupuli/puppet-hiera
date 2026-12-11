@@ -36,7 +36,7 @@ This module configures [Hiera](https://github.com/puppetlabs/hiera) for Puppet.
 
 ### Setup requirements
 
-To use the eyaml backend with the modern puppetserver, you will need the [puppetlabs-puppetserver_gem](https://forge.puppetlabs.com/puppetlabs/puppetserver_gem) module.
+The `puppetserver_gem` package provider used to install eyaml into Puppet Server is built into OpenVox; no extra module is required.
 
 ### Beginning with hiera
 

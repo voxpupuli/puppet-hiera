@@ -233,7 +233,7 @@ Default value: `$hiera::params::eyaml_group`
 Data type: `Any`
 
 Which provider to use to install hiera-eyaml. Can be:
-  puppetserver_gem (PE 2015.x or FOSS using puppetserver)
+  puppetserver_gem (Puppet Server / OpenVox Server; built-in provider)
   pe_puppetserver_gem (PE 3.7 or 3.8)
   pe_gem (PE pre-3.7)
   puppet_gem (agent-only gem)

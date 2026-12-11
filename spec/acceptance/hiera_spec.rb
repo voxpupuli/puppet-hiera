@@ -87,4 +87,22 @@ describe 'hiera' do
       expect(on(default, 'puppet agent -t --server $(hostname -f)', acceptable_exit_codes: [0, 2]).stdout.strip).to match(%r{found output})
     end
   end
+
+  describe 'eyaml via puppetserver_gem provider' do
+    it 'applies idempotently' do
+      pp = <<-EOS
+      class { 'hiera':
+        eyaml          => true,
+        provider       => 'puppetserver_gem',
+        master_service => 'puppetserver',
+      }
+      EOS
+      apply_manifest_on(default, pp, catch_failures: true)
+      apply_manifest_on(default, pp, catch_changes: true)
+    end
+
+    it 'installs hiera-eyaml into puppetserver JRuby' do
+      expect(on(default, '/opt/puppetlabs/bin/puppetserver gem list hiera-eyaml').stdout).to match(%r{^hiera-eyaml \(})
+    end
+  end
 end
