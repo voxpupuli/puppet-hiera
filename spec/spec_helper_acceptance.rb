@@ -2,9 +2,23 @@
 
 require 'voxpupuli/acceptance/spec_helper_acceptance'
 
+# Debian 12 has no openvox-server package in the openvox9 repository, and
+# openvox-server 8.x requires openvox-agent < 9. On Debian 12, install the
+# server (and the agent it depends on) from the openvox8 repository.
+def install_openvox_server(host)
+  if host['platform'] =~ %r{\Adebian-12} && ENV['BEAKER_PUPPET_COLLECTION'] == 'openvox9'
+    on host, 'rm -f /etc/apt/sources.list.d/openvox9-release.list'
+    BeakerPuppetHelpers::InstallUtils.install_puppet_release_repo_on(host, 'openvox8')
+    # openvox-server 8.x needs openvox-agent < 9, so allow the downgrade
+    on host, 'apt-get install -y --allow-downgrades openvox-server'
+  else
+    install_package(host, 'openvox-server')
+  end
+end
+
 configure_beaker do |host|
   unless ENV['BEAKER_provision'] == 'no'
-    install_package(host, 'openvox-server')
+    install_openvox_server(host)
     on host, 'puppet resource service puppetserver ensure=running'
   end
 end
