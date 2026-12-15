@@ -4,6 +4,27 @@ All notable changes to this project will be documented in this file.
 Each new release typically also includes the latest modulesync defaults.
 These should not affect the functionality of the module.
 
+## [v8.0.0](https://github.com/voxpupuli/puppet-hiera/tree/v8.0.0) (2026-12-15)
+
+[Full Changelog](https://github.com/voxpupuli/puppet-hiera/compare/v7.0.0...v8.0.0)
+
+**Breaking changes:**
+
+- Remove EOL Debian 11/12 [\#375](https://github.com/voxpupuli/puppet-hiera/pull/375) ([sebastianrakel](https://github.com/sebastianrakel))
+
+**Implemented enhancements:**
+
+- Add Ubuntu 26.04 as supported OS [\#377](https://github.com/voxpupuli/puppet-hiera/pull/377) ([Tonguechaude](https://github.com/Tonguechaude))
+- puppetlabs/stdlib: Allow 10.x [\#373](https://github.com/voxpupuli/puppet-hiera/pull/373) ([bastelfreak](https://github.com/bastelfreak))
+- Update requirements to allow OpenVox 9 [\#372](https://github.com/voxpupuli/puppet-hiera/pull/372) ([sebastianrakel](https://github.com/sebastianrakel))
+- Add support for RedHat 10 and CentOS 10 [\#358](https://github.com/voxpupuli/puppet-hiera/pull/358) ([kenyon](https://github.com/kenyon))
+- Add support for Debian 13 [\#357](https://github.com/voxpupuli/puppet-hiera/pull/357) ([kenyon](https://github.com/kenyon))
+
+**Merged pull requests:**
+
+- Add Debian 12 support [\#379](https://github.com/voxpupuli/puppet-hiera/pull/379) ([alaunay](https://github.com/alaunay))
+- deps: remove puppetserver-gem from metadata since it's core [\#376](https://github.com/voxpupuli/puppet-hiera/pull/376) ([Tonguechaude](https://github.com/Tonguechaude))
+
 ## [v7.0.0](https://github.com/voxpupuli/puppet-hiera/tree/v7.0.0) (2025-11-24)
 
 [Full Changelog](https://github.com/voxpupuli/puppet-hiera/compare/v6.0.0...v7.0.0)
